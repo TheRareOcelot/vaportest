@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="/cfg.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      @import url("https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css");
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+      :root {
+        --bg: #0a111d;
+        --secondary-bg: #2b384d;
+        --third-bg: #444f60;
+        --fourth-bg: #212630;
+        --primary: #a4b8db;
+        --secondary: #7d93ba;
+        --text-color: #d5dce8;
+        --secondary-text-color: #d5dce8;
+        --button-bg: #2b384d;
+        --button-hover: #3c4a5d;
+        --gradient-start: #93e3df;
+        --gradient-end: #418ac6;
+        --accent: var(--primary);
+      }
+      * {
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      body {
+        margin: 0;
+        background: transparent;
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg);
+        color: rgba(255, 255, 255, 0.75);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #tab-list-container {
+        display: flex;
+        width: 77%;
+        margin: 5px 0 0 0;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      #tabs {
+        display: flex;
+        gap: 8px;
+        flex-grow: 1;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .tab-item {
+        background-color: var(--secondary-bg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: var(--secondary);
+        cursor: pointer;
+        padding: 13px 10px;
+        display: flex;
+        align-items: center;
+        transition: 0.2s ease;
+        line-height: 1;
+        flex-shrink: 0;
+        width: 220px;
+        box-sizing: border-box;
+        font-size: 15px;
+        position: relative;
+        margin-right: 0;
+      }
+      .tab-item:hover {
+        background-color: var(--third-bg);
+      }
+      .tab-item.active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-shadow, rgba(0, 0, 0, 0));
+      }
+      .tab-entering {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      .tab-entering-active {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .tab-leaving {
+        opacity: 1;
+        transform: scale(1);
+        transition: all 0.2s ease;
+      }
+      .tab-leaving-active {
+        opacity: 0;
+        transform: scale(0.95);
+        margin-right: -228px;
+      }
+      .tab-title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-grow: 1;
+        text-align: left;
+      }
+      .tab-icon-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        margin: 0 5px 0 3px;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .tab-icon-container .favicon-img {
+        width: 16px;
+        height: 16px;
+      }
+      .tab-icon-container .default-icon {
+        font-size: 18px;
+      }
+      .close-icon-button {
+        font-size: 18px;
+        opacity: 0;
+        pointer-events: none;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        color: var(--secondary);
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-left: auto;
+        transform: scale(0.8);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .tab-item.active .close-icon-button,
+      .tab-item:hover .close-icon-button {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+      #controls-container {
+        display: flex;
+        width: 77%;
+        margin-top: 8px;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      #nav-buttons-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .square-button {
+        background-color: var(--secondary-bg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: var(--secondary);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        line-height: 1;
+      }
+      .square-button:hover {
+        background-color: var(--third-bg);
+      }
+      .square-button:active {
+        transform: scale(0.9);
+      }
+      #search {
+        flex-grow: 1;
+        position: relative;
+      }
+      #search-input-wrapper {
+        position: relative;
+        width: 100%;
+        display: flex;
+        align-items: center;
+      }
+      #url-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px;
+        color: var(--secondary);
+        z-index: 2;
+      }
+      .search-input {
+        width: 100%;
+        padding: 13px 18px 13px 50px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        background-color: var(--secondary-bg);
+        color: var(--secondary);
+        box-sizing: border-box;
+        font-size: 16px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      #url-display {
+        display: none;
+        align-items: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        position: absolute;
+        left: 50px;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2;
+        font-size: 16px;
+      }
+      #url-display .url-subdomain,
+      #url-display .url-path {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      #url-display .url-domain {
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
+      .search-input:not(:focus) {
+        color: transparent !important;
+        caret-color: transparent !important;
+      }
+      .search-input:not(:focus) + #url-display {
+        display: flex;
+      }
+      .search-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-shadow, rgba(0, 0, 0, 0));
+        color: rgba(255, 255, 255, 0.75) !important;
+      }
+      #iframe-container {
+        flex-grow: 1;
+        width: 77%;
+        margin-top: 8px;
+        margin-bottom: 5px;
+        position: relative;
+        transition: margin-top 0.2s ease-out;
+      }
+      .tab-iframe {
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--third-bg) !important;
+        border-radius: 14px;
+        background-color: rgba(230, 230, 230);
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: none;
+      }
+      .tab-iframe.active {
+        display: block;
+      }
+      #bookmarks-bar-wrapper {
+        width: 77%;
+        transition: height 0.2s ease;
+        height: 54px;
+      }
+      #bookmarks-bar-wrapper.hidden {
+        height: 0;
+        pointer-events: none;
+      }
+      #bookmarks-bar {
+        display: flex;
+        width: 100%;
+        padding-top: 8px;
+        gap: 8px;
+        align-items: center;
+        transform: scale(1);
+        transform-origin: top center;
+        opacity: 1;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        overflow: visible;
+      }
+      #bookmarks-bar-wrapper.hidden #bookmarks-bar {
+        transform: scale(0.96);
+        opacity: 0;
+      }
+      #bookmarks-container {
+        display: flex;
+        gap: 8px;
+        flex-grow: 1;
+        overflow-x: auto;
+        align-items: center;
+      }
+      .bookmark-item {
+        position: relative;
+        flex-shrink: 0;
+        z-index: 1;
+      }
+      .bookmark-button {
+        background-color: var(--secondary-bg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: var(--secondary);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        line-height: 1;
+      }
+      .bookmark-button:hover {
+        background-color: var(--third-bg);
+      }
+      .bookmark-favicon {
+        width: 16px;
+        height: 16px;
+      }
+      .remove-bookmark-button {
+        position: absolute;
+        top: 1px;
+        right: 1px;
+        width: 20px;
+        height: 20px;
+        background-color: var(--secondary-bg);
+        border: 1.5px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: var(--secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16.5px;
+        opacity: 0;
+        transition: opacity 0.2s, transform 0.2s;
+        transform: scale(0.9);
+        z-index: 10;
+      }
+      .bookmark-item:hover .remove-bookmark-button {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .empty-bookmarks-text {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 14px;
+        font-style: italic;
+        padding-left: 5px;
+        user-select: none;
+        white-space: nowrap;
+      }
+    </style>
+    <script src="/script/theme.js"></script>
+    <script src="/vpr/baremux/index.js"></script>
+    <script src="/vpr/scram/scramjet.all.js"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-PPE9RTDYDG"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-PPE9RTDYDG");
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/vpr/sw.js");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="tab-list-container">
+      <div id="tabs" role="tablist"></div>
+      <div id="newTabButton" class="square-button" role="button">
+        <i class="ri-add-line"></i>
+      </div>
+    </div>
+    <div id="controls-container">
+      <div id="nav-buttons-container">
+        <div id="backButton" class="square-button" role="button">
+          <i class="ri-arrow-left-line"></i>
+        </div>
+        <div id="forwardButton" class="square-button" role="button">
+          <i class="ri-arrow-right-line"></i>
+        </div>
+        <div id="refreshButton" class="square-button" role="button">
+          <i class="ri-refresh-line"></i>
+        </div>
+      </div>
+      <div id="search">
+        <div id="search-input-wrapper">
+          <i id="url-icon" class="ri-search-line"></i>
+          <input
+            id="url-input"
+            type="text"
+            class="search-input"
+            placeholder="Search or enter URL"
+            autocomplete="off"
+          />
+          <div id="url-display"></div>
+        </div>
+      </div>
+      <div id="openTabButton" class="square-button" role="button">
+        <i class="ri-external-link-line"></i>
+      </div>
+      <div id="settingsButton" class="square-button" role="button">
+        <i class="ri-settings-3-line"></i>
+      </div>
+      <div id="toggleBookmarksButton" class="square-button" role="button">
+        <i class="ri-bookmark-line"></i>
+      </div>
+    </div>
+    <div id="bookmarks-bar-wrapper">
+      <div id="bookmarks-bar">
+        <div id="bookmarks-container"></div>
+        <div id="addBookmarkButton" class="square-button" role="button">
+          <i class="ri-add-line"></i>
+        </div>
+      </div>
+    </div>
+    <div id="iframe-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script>
+      "use strict";
+
+      const connection = new BareMux.BareMuxConnection(
+        "/vpr/baremux/worker.js"
+      );
+      const defaultWispUrl = `wss://${location.hostname}/wisp/`;
+      const wispUrl = localStorage.getItem("wispServer") || defaultWispUrl;
+      connection.setTransport("/vpr/libcurl/index.mjs", [
+        { websocket: wispUrl },
+      ]);
+
+      const { ScramjetController } = $scramjetLoadController();
+      const scramjet = new ScramjetController({
+        files: {
+          all: "/vpr/scram/scramjet.all.js",
+          wasm: "/vpr/scram/scramjet.wasm.wasm",
+          sync: "/vpr/scram/scramjet.sync.js",
+        },
+        prefix: "/vpr/go/",
+      });
+      scramjet.init();
+
+      window.addEventListener("DOMContentLoaded", () => {
+        let tabs = [];
+        let bookmarks = [];
+        let nextTabId = 1;
+        let activeTabId = null;
+        let tldSet = new Set();
+        const iframeContainer = document.getElementById("iframe-container");
+        const backButton = document.getElementById("backButton");
+        const forwardButton = document.getElementById("forwardButton");
+        const refreshButton = document.getElementById("refreshButton");
+        const tabsContainer = document.getElementById("tabs");
+        const newTabButton = document.getElementById("newTabButton");
+        const urlInput = document.getElementById("url-input");
+        const urlIcon = document.getElementById("url-icon");
+        const urlDisplay = document.getElementById("url-display");
+        const openTabButton = document.getElementById("openTabButton");
+        const settingsButton = document.getElementById("settingsButton");
+        const bookmarksBarWrapper = document.getElementById(
+          "bookmarks-bar-wrapper"
+        );
+        const bookmarksContainer = document.getElementById(
+          "bookmarks-container"
+        );
+        const addBookmarkButton = document.getElementById("addBookmarkButton");
+        const toggleBookmarksButton = document.getElementById(
+          "toggleBookmarksButton"
+        );
+
+        function getActiveTab() {
+          return tabs.find((tab) => tab.id === activeTabId);
+        }
+        function getFaviconUrl(url) {
+          if (!url || url === "about:blank" || url.startsWith("blob:"))
+            return null;
+          try {
+            const domain = new URL(url).hostname;
+            return `https://s2.googleusercontent.com/s2/favicons?domain=${domain}&sz=32`;
+          } catch {
+            return null;
+          }
+        }
+        function updateTabVisuals(tab) {
+          if (!tab || !tab.el) return;
+          tab.el.querySelector(".tab-title").textContent = tab.title;
+          const faviconUrl = getFaviconUrl(tab.url);
+          const defaultIcon = tab.el.querySelector(".default-icon");
+          const faviconImg = tab.el.querySelector(".favicon-img");
+          if (faviconUrl) {
+            faviconImg.src = faviconUrl;
+            faviconImg.style.display = "block";
+            defaultIcon.style.display = "none";
+          } else {
+            faviconImg.style.display = "none";
+            defaultIcon.style.display = "block";
+          }
+        }
+
+        function renderNewTabPage(iframe) {
+          const styles = getComputedStyle(document.body);
+          const bgColor = styles.getPropertyValue("--fourth-bg").trim();
+          const primaryColor = styles.getPropertyValue("--primary").trim();
+          const buttonBgColor = styles.getPropertyValue("--button-bg").trim();
+          const secondaryBg = styles.getPropertyValue("--secondary-bg").trim();
+          const accentColor = styles.getPropertyValue("--accent").trim();
+          const doc = iframe.contentDocument || iframe.contentWindow.document;
+          doc.open();
+          doc.write(`
+            <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+            <style>
+              body { margin: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: ${bgColor}; font-family: 'Inter', sans-serif; overflow: hidden; color: ${primaryColor}; }
+              #vanta-bg { position: fixed; inset: 0; z-index: 0; }
+              #clock-wrapper { position: relative; z-index: 1; font-family: 'JetBrains Mono', monospace; font-size: 7rem; color: ${accentColor}; font-weight: 700; user-select: none; cursor: default; text-shadow: 0 0 20px rgba(0,0,0,0.5); display: flex; align-items: baseline; }
+              .colon { animation: pulse 1s infinite; margin: 0 5px; position: relative; top: -8px; }
+              .ampm { font-size: 0.3em; margin-left: 15px; opacity: 0.6; color: ${primaryColor}; font-weight: 900; }
+              @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+            </style>
+            <div id="vanta-bg"></div>
+            <div id="clock-wrapper"></div>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"><\/script>
+            <script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.fog.min.js"><\/script>
+            <script>
+              try { VANTA.FOG({ el: "#vanta-bg", highlightColor: "${buttonBgColor}", midtoneColor: "${bgColor}", lowlightColor: "${secondaryBg}", baseColor: "${bgColor}", blurFactor: 0.8, speed: 1.8, zoom: 0.35 }); } catch(e) {}
+              let is24h = localStorage.getItem('clockFormat') === 'true';
+              const clockWrapper = document.getElementById('clock-wrapper');
+              function updateClock() {
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                let ampm = "";
+                if (!is24h) { ampm = hours >= 12 ? "PM" : "AM"; hours = hours % 12 || 12; }
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                if(is24h && hours < 10) hours = '0' + hours;
+                let html = hours + '<span class="colon">:</span>' + minutes;
+                if (!is24h) html += '<span class="ampm">' + ampm + '</span>';
+                clockWrapper.innerHTML = html;
+              }
+              clockWrapper.addEventListener('click', () => { is24h = !is24h; localStorage.setItem('clockFormat', is24h); updateClock(); });
+              setInterval(updateClock, 1000); updateClock();
+            <\/script>
+          `);
+          doc.close();
+        }
+
+        function createTab(url, title = "New Tab", activate = true) {
+          const id = nextTabId++;
+          const iframe = document.createElement("iframe");
+          iframe.className = "tab-iframe";
+          iframeContainer.appendChild(iframe);
+          const newTab = { id, url, title, iframe };
+          tabs.push(newTab);
+
+          const tabEl = document.createElement("div");
+          tabEl.className = "tab-item tab-entering";
+          tabEl.setAttribute("data-tab-id", id);
+          tabEl.innerHTML = `
+            <div class="tab-icon-container"><i class="ri-global-line default-icon"></i><img src="" class="favicon-img" style="display:none;"></div>
+            <span class="tab-title">${title}</span>
+            <button class="close-icon-button"><i class="ri-close-line"></i></button>`;
+          tabsContainer.appendChild(tabEl);
+          newTab.el = tabEl;
+
+          requestAnimationFrame(() => {
+            tabEl.classList.add("tab-entering-active");
+            tabEl.classList.remove("tab-entering");
+          });
+
+          if (url && url !== "about:blank") navigateTab(newTab, url);
+          else {
+            newTab.url = "about:blank";
+            setTimeout(() => renderNewTabPage(iframe), 10);
+          }
+
+          iframe.addEventListener("load", () => {
+            const thisTab = tabs.find((t) => t.id === id);
+            if (!thisTab) return;
+            try {
+              const innerDoc =
+                iframe.contentDocument || iframe.contentWindow.document;
+              if (thisTab.url !== "about:blank" && innerDoc.title)
+                thisTab.title = innerDoc.title;
+              updateTabVisuals(thisTab);
+              if (thisTab.id === activeTabId)
+                updateAddressBar(
+                  thisTab.url,
+                  document.activeElement === urlInput
+                );
+            } catch (e) {}
+          });
+
+          tabEl.addEventListener("click", () => activateTab(id));
+          tabEl
+            .querySelector(".close-icon-button")
+            .addEventListener("click", (e) => {
+              e.stopPropagation();
+              closeTab(id);
+            });
+
+          if (activate) activateTab(id);
+          return newTab;
+        }
+
+        function navigateTab(tab, input) {
+          let url = input.trim();
+          if (!url) return;
+          if (!url.includes("."))
+            url =
+              "https://search.brave.com/search?q=" + encodeURIComponent(url);
+          else if (!url.startsWith("http://") && !url.startsWith("https://"))
+            url = "https://" + url;
+          tab.url = url;
+          tab.title = "Loading...";
+          updateTabVisuals(tab);
+          updateAddressBar(url, false);
+          tab.iframe.src = scramjet.encodeUrl(url);
+        }
+
+        function activateTab(id) {
+          if (activeTabId === id) return;
+          activeTabId = id;
+          tabs.forEach((tab) => {
+            tab.el.classList.toggle("active", tab.id === id);
+            tab.iframe.classList.toggle("active", tab.id === id);
+          });
+          const activeTab = getActiveTab();
+          if (activeTab)
+            updateAddressBar(
+              activeTab.url,
+              document.activeElement === urlInput
+            );
+        }
+
+        function closeTab(id) {
+          const tabIndex = tabs.findIndex((tab) => tab.id === id);
+          if (tabIndex === -1) return;
+          const tabToClose = tabs[tabIndex];
+          tabToClose.el.classList.add("tab-leaving");
+          requestAnimationFrame(() =>
+            tabToClose.el.classList.add("tab-leaving-active")
+          );
+          setTimeout(() => {
+            tabToClose.el.remove();
+            tabToClose.iframe.remove();
+          }, 200);
+          tabs.splice(tabIndex, 1);
+          if (activeTabId === id) {
+            if (tabs.length > 0)
+              activateTab(tabs[Math.max(0, tabIndex - 1)].id);
+            else createTab("about:blank", "New Tab", true);
+          }
+        }
+
+        function isUrl(input) {
+          if (!input) return false;
+          const trimmedInput = input.trim();
+          if (
+            trimmedInput.startsWith("http://") ||
+            trimmedInput.startsWith("https://")
+          )
+            return true;
+          try {
+            const url = new URL(`http://${trimmedInput}`);
+            return url.hostname.split(".").length > 1;
+          } catch {}
+          return false;
+        }
+
+        function updateAddressBar(url, isFocused) {
+          const currentUrl = url === "about:blank" ? "" : url;
+          const sourceForIcon = isFocused ? urlInput.value : currentUrl;
+          urlIcon.className = isUrl(sourceForIcon)
+            ? sourceForIcon.startsWith("https://")
+              ? "ri-lock-line"
+              : "ri-global-line"
+            : "ri-search-line";
+          if (!isFocused) {
+            urlInput.value = currentUrl;
+            if (isUrl(currentUrl)) {
+              try {
+                const urlObj = new URL(
+                  currentUrl.startsWith("http")
+                    ? currentUrl
+                    : `http://${currentUrl}`
+                );
+                const host = urlObj.hostname.replace("www.", "");
+                const sub = urlObj.hostname.startsWith("www.") ? "www." : "";
+                urlDisplay.innerHTML = `<span class="url-subdomain">${sub}</span><span class="url-domain">${host}</span><span class="url-path">${
+                  urlObj.pathname === "/" ? "" : urlObj.pathname
+                }${urlObj.search}</span>`;
+              } catch {
+                urlDisplay.innerHTML = `<span class="url-domain">${currentUrl}</span>`;
+              }
+            } else urlDisplay.innerHTML = "";
+          }
+        }
+
+        function navigate() {
+          const activeTab = getActiveTab();
+          const rawInput = urlInput.value.trim();
+          if (activeTab && rawInput) navigateTab(activeTab, rawInput);
+        }
+
+        function setDynamicAccentShadow() {
+          try {
+            const rootStyle = getComputedStyle(document.documentElement);
+            const accentColor = rootStyle.getPropertyValue("--accent").trim();
+            let r = 0,
+              g = 0,
+              b = 0;
+            if (accentColor.startsWith("#")) {
+              const hex =
+                accentColor.length === 4
+                  ? accentColor
+                      .substring(1)
+                      .split("")
+                      .map((c) => c + c)
+                      .join("")
+                  : accentColor.substring(1);
+              r = parseInt(hex.substring(0, 2), 16);
+              g = parseInt(hex.substring(2, 4), 16);
+              b = parseInt(hex.substring(4, 6), 16);
+            } else {
+              const p = accentColor.match(/\d+/g);
+              r = p[0];
+              g = p[1];
+              b = p[2];
+            }
+            document.documentElement.style.setProperty(
+              "--accent-shadow",
+              `rgba(${r},${g},${b},0.4)`
+            );
+          } catch (e) {
+            document.documentElement.style.setProperty(
+              "--accent-shadow",
+              "rgba(164,184,219,0.4)"
+            );
+          }
+        }
+
+        function renderBookmarks() {
+          bookmarksContainer.innerHTML = "";
+          if (bookmarks.length === 0) {
+            bookmarksContainer.innerHTML = `<div class="empty-bookmarks-text">No bookmarks. Click the + to add some.</div>`;
+            return;
+          }
+          bookmarks.forEach((bookmark, index) => {
+            const item = document.createElement("div");
+            item.className = "bookmark-item";
+            item.innerHTML = `<div class="bookmark-button"><img src="${getFaviconUrl(
+              bookmark.url
+            )}" class="bookmark-favicon"></div><div class="remove-bookmark-button">&times;</div>`;
+            item.querySelector(".bookmark-button").onclick = () => {
+              const tab = getActiveTab();
+              if (tab) {
+                urlInput.value = bookmark.url;
+                navigate();
+              } else createTab(bookmark.url);
+            };
+            item.querySelector(".remove-bookmark-button").onclick = (e) => {
+              e.stopPropagation();
+              bookmarks.splice(index, 1);
+              saveBookmarks();
+              renderBookmarks();
+            };
+            bookmarksContainer.appendChild(item);
+          });
+        }
+        function saveBookmarks() {
+          localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
+        }
+        function loadBookmarks() {
+          const s = localStorage.getItem("bookmarks");
+          if (s) {
+            bookmarks = JSON.parse(s);
+            renderBookmarks();
+          }
+        }
+
+        async function initUI() {
+          setDynamicAccentShadow();
+          try {
+            const r = await fetch("/asset/tld.txt");
+            const t = await r.text();
+            tldSet = new Set(
+              t
+                .split("\n")
+                .map((l) => l.trim().toLowerCase())
+                .filter(Boolean)
+            );
+          } catch (e) {}
+          loadBookmarks();
+          if (localStorage.getItem("bookmarksBarVisible") === "false")
+            bookmarksBarWrapper.classList.add("hidden");
+
+          createTab("about:blank", "New Tab", true);
+          newTabButton.onclick = () =>
+            createTab("about:blank", "New Tab", true);
+          urlInput.onkeydown = (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              navigate();
+            }
+          };
+          urlInput.onblur = () => updateAddressBar(getActiveTab()?.url, false);
+          urlInput.onfocus = () => {
+            const tab = getActiveTab();
+            if (tab) {
+              urlInput.value = tab.url === "about:blank" ? "" : tab.url;
+              updateAddressBar(urlInput.value, true);
+              urlInput.select();
+            }
+          };
+
+          refreshButton.onclick = () => {
+            const tab = getActiveTab();
+            if (tab) {
+              if (tab.url === "about:blank") renderNewTabPage(tab.iframe);
+              else tab.iframe.contentWindow.location.reload();
+            }
+          };
+          backButton.onclick = () =>
+            getActiveTab()?.iframe.contentWindow.history.back();
+          forwardButton.onclick = () =>
+            getActiveTab()?.iframe.contentWindow.history.forward();
+
+          openTabButton.addEventListener("click", (e) => {
+            const activeTab = getActiveTab();
+            if (!activeTab || activeTab.url === "about:blank") return;
+
+            const proxiedUrl = scramjet.encodeUrl(activeTab.url);
+
+            if (e.shiftKey) {
+              window.open(proxiedUrl, "_blank");
+            } else {
+              const win = window.open("about:blank", "_blank");
+              if (win) {
+                win.document.write(`
+                  <html>
+                    <head>
+                      <style>
+                        body, html { 
+                          margin: 0; 
+                          padding: 0; 
+                          height: 100%; 
+                          width: 100%; 
+                          overflow: hidden; 
+                        }
+                        iframe { 
+                          width: 100%; 
+                          height: 100%; 
+                          border: none; 
+                          display: block;
+                        }
+                      </style>
+                    </head>
+                    <body>
+                      <iframe src="${proxiedUrl}"></iframe>
+                    </body>
+                  </html>
+                `);
+                win.document.close();
+              }
+            }
+          });
+
+          settingsButton.onclick = () => {
+            const current =
+              localStorage.getItem("wispServer") || defaultWispUrl;
+            const res = prompt("Enter new wisp address:", current);
+            if (res !== null) {
+              localStorage.setItem("wispServer", res.trim() || defaultWispUrl);
+              window.location.reload();
+            }
+          };
+          toggleBookmarksButton.onclick = () => {
+            bookmarksBarWrapper.classList.toggle("hidden");
+            localStorage.setItem(
+              "bookmarksBarVisible",
+              !bookmarksBarWrapper.classList.contains("hidden")
+            );
+          };
+          addBookmarkButton.onclick = () => {
+            const url = prompt("Enter URL:");
+            if (url) {
+              const f =
+                url.includes(".") && !url.includes("://")
+                  ? "https://" + url
+                  : url;
+              bookmarks.push({ url: f });
+              saveBookmarks();
+              renderBookmarks();
+            }
+          };
+
+          new Sortable(tabsContainer, { animation: 150 });
+          new Sortable(bookmarksContainer, {
+            animation: 150,
+            onEnd: (evt) => {
+              const item = bookmarks.splice(evt.oldIndex, 1)[0];
+              bookmarks.splice(evt.newIndex, 0, item);
+              saveBookmarks();
+            },
+          });
+        }
+        initUI();
+      });
+    </script>
+  </body>
+</html>

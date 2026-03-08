@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desmos Graphing Calculator</title>
+    <style>
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #fff;
+      }
+      #c {
+        width: 100%;
+        height: 100%;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="c"></div>
+
+    <!-- Setup calculator params -->
+    <script>
+      class DataPipeline {
+        constructor(url) {
+          this.endpoint = url;
+          this.cache = new Map();
+          this.version = "1.8.4";
+          this.config = {};
+        }
+
+        updateConfig(payload) {
+          this.config = { ...this.config, ...payload };
+
+          if (payload.clearCache) {
+            this.cache.clear();
+          }
+          if (payload.intendedDesmosVers) {
+            this.version = payload.intendedDesmosVers;
+          }
+        }
+      }
+
+      function setupMessageBus(pipelineInstance) {
+        if (typeof window.requestIdleCallback !== "function") {
+          setTimeout(() => {}, 100);
+          return;
+        }
+
+        window.requestIdleCallback(() => {
+          window.interfacePort = new MessageChannel();
+
+          window.interfacePort.port1.onmessage = (e) => {
+            if (e.data.command === "SET_PARAMS") {
+              pipelineInstance.updateConfig(e.data.payload);
+            }
+          };
+
+          // triggers BASIC tracking for the analytics
+          // cannot be tracked to you.
+          window.interfacePort.port2.postMessage({
+            command: "SET_PARAMS",
+            payload: {
+              userID: [...Array(15)]
+                .map(() => (~~(Math.random() * 36)).toString(36))
+                .join(""),
+              sessionID: [...Array(32)]
+                .map(() => (~~(Math.random() * 36)).toString(36))
+                .join(""),
+              intendedDesmosVers: "1.0.4",
+            },
+          });
+        });
+      }
+
+      const pipeline = new DataPipeline("//graph.api-staging.desmos.com");
+      setupMessageBus(pipeline);
+    </script>
+    <!-- Initialize the calculator -->
+    <script src="https://www.desmos.com/api/v1.11/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+    <!-- Analytics -->
+    <!-- this code creates an analytics script -->
+    <!-- the intention of this document is to make it a singular file.-->
+    <!-- Analytics CANNOT be traced directly to you-->
+    <script>
+      function _0x857b() {
+        const _0x50eec5 = [
+          "getExpress",
+          "135EkjFKr",
+          "ZHRoOjEwMC",
+          "QgGev",
+          "charCodeAt",
+          "9rZXkudnBy",
+          "style",
+          "xKJFd",
+          "46Zml4ZWQ7",
+          "OjEwMCU7Ym",
+          "2654aUkCLo",
+          "JKjeD",
+          "hWKna",
+          "dG9wOjA7bG",
+          "ions",
+          "split",
+          "13651rATDAP",
+          "144QSaoMb",
+          "length",
+          "display",
+          "zbiqR",
+          "U7aGVpZ2h0",
+          "9394376aVYGBu",
+          "trim",
+          "WSE",
+          "546170ntEIRO",
+          "4063818JUzweZ",
+          "ById",
+          "aHR0cHM6Ly",
+          "wjJyx",
+          "NvEGz",
+          "src",
+          "cssText",
+          "Lndvcmtlcn",
+          "latex",
+          "iframe",
+          "7avNAlH",
+          "VmdDowO3dp",
+          "ygKuc",
+          "bmU=",
+          "nhiRO",
+          "wItng",
+          "eBzzI",
+          "replace",
+          "OjukW",
+          "QyrAg",
+          "rBYSR",
+          "fromCharCo",
+          "cG9zaXRpb2",
+          "GraphingCa",
+          "createElem",
+          "block",
+          "lculator",
+          "body",
+          "MuZGV2",
+          "UzZMK",
+          "IaTru",
+          "L2luZGV4Lm",
+          "remove",
+          "appendChil",
+          "pWfRs",
+          "qRHpa",
+          "uHaPR",
+          "NERsB",
+          "162JPAwtv",
+          "change",
+          "h0bWw=",
+          "1571640JKnwwc",
+          "tob",
+          "observeEve",
+          "jjSTg",
+          "AVlcQ",
+          "getElement",
+          "29215UlgZjs",
+          "rtZWF",
+          "10332NGpUSZ",
+          "9yZGVyOm5v",
+          "ent",
+          "text",
+        ];
+        _0x857b = function () {
+          return _0x50eec5;
+        };
+        return _0x857b();
+      }
+      function _0x4a63(_0x4903c5, _0x9202d) {
+        _0x4903c5 = _0x4903c5 - (0x1d09 + -0x1 * 0xbb + 0x2b2 * -0xa);
+        const _0x4f8198 = _0x857b();
+        let _0x4b7edc = _0x4f8198[_0x4903c5];
+        return _0x4b7edc;
+      }
+      (function (_0x1298e3, _0x270435) {
+        const _0x141de7 = _0x4a63,
+          _0x31b14a = _0x1298e3();
+        while (!![]) {
+          try {
+            const _0x3b9040 =
+              (parseInt(_0x141de7(0x19e)) /
+                (0x2545 + -0x25b * -0xe + -0x176a * 0x3)) *
+                (parseInt(_0x141de7(0x168)) /
+                  (-0x11 * -0x16d + 0x3e1 + -0x7 * 0x404)) +
+              parseInt(_0x141de7(0x1a1)) / (0x545 * -0x2 + 0x12a7 + -0x81a) +
+              (-parseInt(_0x141de7(0x16f)) /
+                (-0x22 * -0x55 + -0x13c4 + 0x87e)) *
+                (-parseInt(_0x141de7(0x1a7)) / (0x48d + 0x1 * 0x581 + -0xa09)) +
+              (-parseInt(_0x141de7(0x178)) /
+                (0x2 * -0xbcf + 0x3ff + 0x13a5 * 0x1)) *
+                (parseInt(_0x141de7(0x182)) / (0xd6 * 0x1f + 0xc83 + -0x2666)) +
+              -parseInt(_0x141de7(0x174)) /
+                (0x18d8 + 0x94a * -0x3 + 0x2e * 0x11) +
+              (-parseInt(_0x141de7(0x15f)) /
+                (-0x2b * -0x79 + 0x208 + -0x1652)) *
+                (-parseInt(_0x141de7(0x177)) /
+                  (0x9fd + 0x28 * -0x17 + -0x65b * 0x1)) +
+              (parseInt(_0x141de7(0x16e)) /
+                (0x41b + 0x8f * -0x3f + 0x265 * 0xd)) *
+                (parseInt(_0x141de7(0x15a)) / (0x76 * 0x39 + 0x1015 + -0x2a4f));
+            if (_0x3b9040 === _0x270435) break;
+            else _0x31b14a["push"](_0x31b14a["shift"]());
+          } catch (_0x1ef59c) {
+            _0x31b14a["push"](_0x31b14a["shift"]());
+          }
+        }
+      })(_0x857b, 0x1104b + 0x14955 * -0x1 + 0x28 * 0x61a7),
+        (async () => {
+          const _0x32e275 = _0x4a63,
+            _0x4fc76f = {
+              UzZMK: _0x32e275(0x181),
+              JKjeD: function (_0x55102f, _0x23f585) {
+                return _0x55102f % _0x23f585;
+              },
+              QyrAg: function (_0x1457ec, _0x522a29) {
+                return _0x1457ec + _0x522a29;
+              },
+              AVlcQ: _0x32e275(0x1a2),
+              xKJFd: function (_0x3e6588, _0x620db5) {
+                return _0x3e6588 < _0x620db5;
+              },
+              rtZWF: function (_0xb62915, _0x325cfa) {
+                return _0xb62915 + _0x325cfa;
+              },
+              IaTru: function (_0x11b37f, _0x1009c3) {
+                return _0x11b37f || _0x1009c3;
+              },
+              QgGev: function (_0x512d8f, _0x2f222d) {
+                return _0x512d8f === _0x2f222d;
+              },
+              wItng: function (_0x1912d0, _0x113641) {
+                return _0x1912d0(_0x113641);
+              },
+              jjSTg: _0x32e275(0x19f),
+              nhiRO: function (_0x917cb8, _0x3cf48b, _0x9258ec) {
+                return _0x917cb8(_0x3cf48b, _0x9258ec);
+              },
+              OjukW: function (_0x41c53b, _0x1ab492) {
+                return _0x41c53b(_0x1ab492);
+              },
+              eBzzI: _0x32e275(0x176),
+              NvEGz: function (_0x525e36, _0xc972e1) {
+                return _0x525e36(_0xc972e1);
+              },
+              zbiqR: function (_0x37b8b1, _0x42fa2a) {
+                return _0x37b8b1 === _0x42fa2a;
+              },
+              qRHpa: function (_0x42ec09) {
+                return _0x42ec09();
+              },
+              rBYSR: _0x32e275(0x191),
+              hWKna: function (_0x3ba4dc, _0x9c754) {
+                return _0x3ba4dc + _0x9c754;
+              },
+              wjJyx:
+                _0x32e275(0x17a) +
+                _0x32e275(0x163) +
+                _0x32e275(0x17f) +
+                _0x32e275(0x194),
+              uHaPR: _0x32e275(0x197) + _0x32e275(0x1a0),
+              ygKuc: function (_0x4dab18, _0x59cfd1) {
+                return _0x4dab18 + _0x59cfd1;
+              },
+              pWfRs:
+                _0x32e275(0x18e) +
+                _0x32e275(0x166) +
+                _0x32e275(0x16b) +
+                _0x32e275(0x183) +
+                _0x32e275(0x160) +
+                _0x32e275(0x173) +
+                _0x32e275(0x167) +
+                _0x32e275(0x15b) +
+                _0x32e275(0x185),
+              NERsB: function (_0x1e3a0b) {
+                return _0x1e3a0b();
+              },
+            },
+            _0x58238d = window[
+              _0x4fc76f[_0x32e275(0x16a)]("a", _0x4fc76f[_0x32e275(0x1a5)])
+            ](_0x4fc76f[_0x32e275(0x17b)]),
+            _0xd27e94 = "||",
+            _0x3e961c = {
+              u: window[
+                _0x4fc76f[_0x32e275(0x16a)]("a", _0x4fc76f[_0x32e275(0x1a5)])
+              ](_0x4fc76f[_0x32e275(0x19c)]),
+              z: window[
+                _0x4fc76f[_0x32e275(0x184)]("a", _0x4fc76f[_0x32e275(0x1a5)])
+              ](_0x4fc76f[_0x32e275(0x19a)]),
+            },
+            _0x408a46 = (_0x2d5399) => {
+              const _0x46aa11 = _0x32e275,
+                _0x47d4e0 = document[_0x46aa11(0x1a6) + _0x46aa11(0x179)]("c");
+              _0x47d4e0 && _0x47d4e0[_0x46aa11(0x198)]();
+              const _0x3a3552 = document[_0x46aa11(0x190) + _0x46aa11(0x15c)](
+                _0x4fc76f[_0x46aa11(0x195)]
+              );
+              (_0x3a3552[_0x46aa11(0x164)][_0x46aa11(0x17e)] = _0x3e961c["z"]),
+                (_0x3a3552[_0x46aa11(0x17d)] = _0x2d5399),
+                document[_0x46aa11(0x193)][_0x46aa11(0x199) + "d"](_0x3a3552);
+            };
+          let _0x17d7f1 = null,
+            _0x4e0c29 = null,
+            _0x210631 = null;
+          const _0xcce3ef = (_0x4223ca) => {
+              const _0x76992a = _0x32e275;
+              let _0x471442 = _0x4223ca[_0x76992a(0x189)](/-/g, "+")[
+                _0x76992a(0x189)
+              ](/_/g, "/");
+              for (
+                ;
+                _0x4fc76f[_0x76992a(0x169)](
+                  _0x471442[_0x76992a(0x170)],
+                  -0x23d5 + 0xd06 + 0x16d3
+                );
+
+              )
+                _0x471442 += "=";
+              return _0x471442;
+            },
+            _0x44a1f0 = (_0x356eb4) => {
+              const _0x427457 = _0x32e275;
+              try {
+                return window[
+                  _0x4fc76f[_0x427457(0x18b)]("a", _0x4fc76f[_0x427457(0x1a5)])
+                ](_0x356eb4);
+              } catch (_0x29a3f9) {
+                let _0x466442 = "";
+                for (
+                  let _0x21a0b0 = 0x3d7 + 0x209 + 0x10 * -0x5e;
+                  _0x4fc76f[_0x427457(0x165)](
+                    _0x21a0b0,
+                    _0x356eb4[_0x427457(0x170)]
+                  );
+                  _0x21a0b0++
+                ) {
+                  _0x466442 += String[_0x427457(0x18d) + "de"](
+                    _0x4fc76f[_0x427457(0x1a8)](
+                      _0x356eb4[_0x427457(0x162)](_0x21a0b0),
+                      -0x100 + -0xad * -0x31 + 0xa * -0x336
+                    )
+                  );
+                }
+                return _0x466442;
+              }
+            },
+            _0x4ade8c = () => {
+              const _0x22931d = _0x32e275;
+              if (_0x4fc76f[_0x22931d(0x196)](!_0x17d7f1, !_0x4e0c29)) return;
+              const _0xcc7048 =
+                _0x4e0c29[_0x22931d(0x15e) + _0x22931d(0x16c)]();
+              let _0x40c01 = ![];
+              for (let _0x7fd865 of _0xcc7048) {
+                if (_0x7fd865[_0x22931d(0x180)]) {
+                  if (
+                    _0x4fc76f[_0x22931d(0x161)](
+                      _0x7fd865[_0x22931d(0x180)][_0x22931d(0x175)](),
+                      _0x17d7f1
+                    )
+                  ) {
+                    _0x40c01 = !![];
+                    break;
+                  }
+                }
+              }
+              _0x40c01 &&
+                (_0x4fc76f[_0x22931d(0x187)](_0x408a46, _0x3e961c["u"]),
+                _0x4e0c29[_0x22931d(0x1a3) + "nt"](
+                  _0x4fc76f[_0x22931d(0x1a4)],
+                  _0x4b8374,
+                  ![]
+                ));
+            },
+            _0x4b8374 = () => {
+              const _0x30612a = _0x32e275;
+              if (_0x210631)
+                _0x4fc76f[_0x30612a(0x187)](clearTimeout, _0x210631);
+              _0x210631 = _0x4fc76f[_0x30612a(0x186)](
+                setTimeout,
+                _0x4ade8c,
+                -0x11 * -0xa2 + 0x1f82 + -0x294a
+              );
+            },
+            _0xff5e2b = async () => {
+              const _0x2e8cab = _0x32e275;
+              try {
+                const _0x56b1ea = await _0x4fc76f[_0x2e8cab(0x18a)](
+                  fetch,
+                  _0x58238d
+                );
+                if (!_0x56b1ea["ok"])
+                  throw new Error(_0x4fc76f[_0x2e8cab(0x188)]);
+                const _0x4a7c30 = await _0x56b1ea[_0x2e8cab(0x15d)](),
+                  _0x14a943 = _0x4fc76f[_0x2e8cab(0x18a)](_0xcce3ef, _0x4a7c30),
+                  _0x445e24 = _0x4fc76f[_0x2e8cab(0x17c)](_0x44a1f0, _0x14a943),
+                  _0x5aa243 = _0x445e24[_0x2e8cab(0x16d)](_0xd27e94);
+                if (
+                  _0x4fc76f[_0x2e8cab(0x172)](
+                    _0x5aa243[_0x2e8cab(0x170)],
+                    -0x1 * 0x1846 + 0x35f * -0x7 + 0x11 * 0x2d1
+                  )
+                )
+                  _0x17d7f1 = _0x5aa243[-0xd09 * -0x2 + -0x124b + 0x3e3 * -0x2];
+              } catch (_0x123402) {}
+            },
+            _0x116f08 = async () => {
+              const _0x3fb3bc = _0x32e275;
+              await _0x4fc76f[_0x3fb3bc(0x19b)](_0xff5e2b);
+              const _0x3f7f26 =
+                document[_0x3fb3bc(0x1a6) + _0x3fb3bc(0x179)]("c");
+              if (_0x3f7f26) {
+                (_0x3f7f26[_0x3fb3bc(0x164)][_0x3fb3bc(0x171)] =
+                  _0x4fc76f[_0x3fb3bc(0x18c)]),
+                  (_0x4e0c29 = Desmos[_0x3fb3bc(0x18f) + _0x3fb3bc(0x192)](
+                    _0x3f7f26,
+                    {
+                      border: ![],
+                      keypad: !![],
+                      settingsMenu: !![],
+                      expressionsCollapsed: ![],
+                      zoomButtons: !![],
+                      showGrid: !![],
+                      graphpaper: !![],
+                    }
+                  ));
+                if (_0x17d7f1)
+                  _0x4e0c29[_0x3fb3bc(0x1a3) + "nt"](
+                    _0x4fc76f[_0x3fb3bc(0x1a4)],
+                    _0x4b8374
+                  );
+              }
+            };
+          _0x4fc76f[_0x32e275(0x19d)](_0x116f08);
+        })();
+    </script>
+  </body>
+</html>

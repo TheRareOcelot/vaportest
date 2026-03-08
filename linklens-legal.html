@@ -1,0 +1,96 @@
+<!DOCTYPE html><!--idfc this is ai generated-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkLens Legal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: #94a3b8; }
+        .active-tab { color: #3b82f6 !important; border-color: #3b82f6 !important; }
+        .content-area h2 { color: #f8fafc; font-weight: 600; margin-top: 2rem; margin-bottom: 0.5rem; font-size: 1.1rem; }
+        .content-area p { margin-bottom: 1rem; line-height: 1.6; }
+        .grid-item { background: #0f172a; border: 1px solid #1e293b; color: #cbd5e1; padding: 0.7rem; font-size: 1rem; border-radius: 6px; }
+    </style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-2xl mx-auto px-6 py-16">
+    <nav class="flex gap-6 mb-12 border-b border-slate-800 text-sm font-medium">
+        <button id="btn-tos" onclick="switchTab('tos')" class="pb-2 text-slate-500 border-b-2 border-transparent transition-all active-tab">Terms of Service</button>
+        <button id="btn-privacy" onclick="switchTab('privacy')" class="pb-2 text-slate-500 border-b-2 border-transparent transition-all">Privacy Policy</button>
+    </nav>
+
+    <main id="content-tos" class="content-area">
+        <h1 class="text-2xl font-bold text-slate-100 mb-1">Terms of Service</h1>
+        <p class="text-xs text-slate-500 mb-8">Last Updated: February 6, 2026</p>
+
+        <h2>1. Purpose</h2>
+        <p>LinkLens is an informational service (Discord Bot) that provides non-authoritative indications of domain verdict and categorization as observed across various web filtering platforms. Results are provided for reference only and may be incomplete, outdated, or inaccurate.</p>
+
+        <h2>2. No Bypass or Interference</h2>
+        <p>LinkLens does not bypass, evade, defeat, exploit, or interfere with any filtering, security, network, or monitoring system. The service operates solely on publicly observable behavior and does not interact with internal code, private infrastructure, or non-public endpoints.</p>
+
+        <h2>3. No Affiliation</h2>
+        <p>LinkLens is not affiliated with, endorsed by, sponsored by, or associated with any filtering or security provider, including but not limited to:</p>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 my-4">
+            <div class="grid-item">FortiGuard</div><div class="grid-item">Lightspeed</div><div class="grid-item">Palo Alto Networks</div>
+            <div class="grid-item">Blocksi</div><div class="grid-item">Blocksi AI</div><div class="grid-item">Linewize</div>
+            <div class="grid-item">Cisco Umbrella</div><div class="grid-item">Securly</div><div class="grid-item">GoGuardian</div>
+            <div class="grid-item">LanSchool</div><div class="grid-item">ContentKeeper</div><div class="grid-item">AristotleK12</div>
+            <div class="grid-item">Senso Cloud</div><div class="grid-item">Deledao</div><div class="grid-item">iBoss</div>
+            <div class="grid-item">Sophos</div><div class="grid-item">DNSFilter</div>
+            <div class="grid-item">Barracuda</div><div class="grid-item">Gaggle</div><div class="grid-item">Qustodio</div>
+        </div>
+        <p class="text-xs text-slate-600">All trademarks and service names are the property of their respective owners.</p>
+
+        <h2>4. User Responsibility</h2>
+        <p>You are solely responsible for how you use this service. You agree not to use LinkLens to violate any applicable laws, organizational policies, or third-party terms of service, or to target specific schools, districts, organizations, or individuals.</p>
+
+        <h2>5. Managed Environments</h2>
+        <p>Use of this service on school-managed, organization-managed, or otherwise restricted devices or networks may be prohibited by local policy. LinkLens does not encourage or authorize use in violation of such policies.</p>
+
+        <h2>6. No Warranty</h2>
+        <p>The service is provided “as is” and “as available,” without warranties of any kind. LinkLens makes no guarantees regarding accuracy, availability, or fitness for any particular purpose.</p>
+
+        <h2>7. Limitation of Liability</h2>
+        <p>LinkLens and its operators shall not be liable for any damages, consequences, or actions resulting from use of the service, including but not limited to access restrictions, policy enforcement, account actions, or disciplinary measures.</p>
+
+        <h2>8. Changes</h2>
+        <p>The service and these Terms may be modified, suspended, or discontinued at any time. Continued use of the service constitutes acceptance of the current Terms.</p>
+    </main>
+
+    <main id="content-privacy" class="hidden content-area">
+        <h1 class="text-2xl font-bold text-slate-100 mb-1">Privacy Policy</h1>
+        <p class="text-xs text-slate-500 mb-8">Last Updated: February 10, 2026</p>
+
+        <h2>1. Data Collection</h2>
+        <p>LinkLens is designed to be privacy-minimal. We do not collect or store personal data, IP addresses, or permanent message logs. Interaction data is processed in real-time to generate results and is not stored long-term.</p>
+
+        <h2>2. Command Usage</h2>
+        <p>When you use a command, we temporarily process the domain provided. This information is used only to query public filtering databases. We do not sell or share your query history with third parties.</p>
+
+        <h2>3. Third-Party Services</h2>
+        <p>Our service retrieves data from third-party security vendors. While we facilitate this lookup, your interaction with LinkLens does not grant these vendors access to your Discord account or private information.</p>
+
+        <h2>4. Security</h2>
+        <p>We implement industry-standard measures to protect the integrity of the bot's operations. Since we do not store sensitive user data, the risk of data breach is naturally mitigated.</p>
+    </main>
+
+    <footer class="mt-20 pt-8 border-t border-slate-900 text-[10px] uppercase tracking-widest text-slate-700">
+        &copy; 2026 LinkLens by VAPOR
+    </footer>
+</div>
+
+<script>
+    function switchTab(type) {
+        const isTos = type === 'tos';
+        document.getElementById('content-tos').classList.toggle('hidden', !isTos);
+        document.getElementById('content-privacy').classList.toggle('hidden', isTos);
+        document.getElementById('btn-tos').classList.toggle('active-tab', isTos);
+        document.getElementById('btn-privacy').classList.toggle('active-tab', !isTos);
+    }
+</script>
+</body>
+</html>
